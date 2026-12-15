@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Студия детейлинга — Онлайн-расчёт и консультант 24/7</title>
+  <script src="./config.js?v=1"></script>
+  <script src="./clients.js?v=1"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --bg-band: #16181B;
+      --surface: #1B1D21;
+      --surface-active: #22252B;
+      --ink: #F2F0EC;
+      --body: #C5C2BC;
+      --muted: #93908A;
+      --accent: #C89B5E;
+      --accent-hover: #D8AE72;
+      --btn-bg: #F2F0EC;
+      --btn-bg-hover: #FFFFFF;
+      --btn-ink: #111214;
+      --danger: #F07167;
+      --hairline: rgba(242, 240, 236, 0.11);
+      --hairline-strong: rgba(242, 240, 236, 0.24);
+      --text-heading: clamp(1.55rem, 2.8vw, 2.15rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: clip;
+      background-color: var(--bg);
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 0.24em;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    fieldset {
+      border: 0;
+      min-width: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::selection {
+      background: rgba(200, 155, 94, 0.30);
+      color: var(--ink);
+    }
+
+    input, select {
+      caret-color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(242, 240, 236, 0.2);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(242, 240, 236, 0.35);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visually-hidden {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding-inline: 36px; }
+    }
+
+    .btn-press {
+      transition: transform 150ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .btn-press:active {
+      transform: scale(0.98);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid transparent;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+    .site-header.is-scrolled {
+      background-color: rgba(17, 18, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom-color: var(--hairline);
+    }
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-link {
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .main-nav {
+      display: none;
+      align-items: center;
+      gap: 32px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .main-nav a:hover {
+      color: var(--ink);
+    }
+    @media (min-width: 760px) {
+      .main-nav { display: flex; }
+      .brand-link { font-size: 1.125rem; }
+    }
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      padding-block: 6px;
+      border-bottom: 1px solid var(--hairline-strong);
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+    .header-action:hover {
+      border-bottom-color: var(--accent);
+      color: var(--ink);
+    }
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Hero: full-width editorial opening + wide studio frame */
+    .hero {
+      padding-block: 36px 56px;
+    }
+    @media (min-width: 840px) {
+      .hero { padding-block: 64px 84px; }
+    }
+    .hero-title {
+      max-width: 18ch;
+      font-size: clamp(2.1rem, 5.4vw, 4.35rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      overflow-wrap: break-word;
+    }
+    .hero-bar {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: end;
+    }
+    @media (min-width: 840px) {
+      .hero-bar {
+        margin-top: 34px;
+        grid-template-columns: 1fr auto;
+        gap: 48px;
+      }
+    }
+    .hero-sub {
+      max-width: 56ch;
+      font-size: var(--text-body);
+      color: var(--body);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px 24px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 4px;
+      background-color: var(--btn-bg);
+      color: var(--btn-ink);
+      font-size: var(--text-body);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .btn-primary:hover {
+      background-color: var(--btn-bg-hover);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .btn-full {
+      width: 100%;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--hairline-strong);
+      padding-bottom: 2px;
+      transition: border-color 160ms ease;
+    }
+    .text-link:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .hero-figure {
+      margin-top: 40px;
+    }
+    @media (min-width: 840px) {
+      .hero-figure { margin-top: 52px; }
+    }
+    .hero-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 580px;
+      overflow: hidden;
+      border-radius: 4px;
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+    }
+    .hero-caption {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* Editorial Bands */
+    .band {
+      padding-block: 64px;
+      border-top: 1px solid var(--hairline);
+    }
+    .band-alt {
+      background-color: var(--bg-band);
+    }
+    @media (min-width: 840px) {
+      .band { padding-block: 96px; }
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .split {
+        grid-template-columns: 5fr 7fr;
+        gap: 64px;
+      }
+      .split-sticky {
+        position: sticky;
+        top: 96px;
+      }
+    }
+
+    .section-title {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .section-lead {
+      margin-top: 16px;
+      font-size: var(--text-body);
+      color: var(--body);
+      max-width: 48ch;
+    }
+
+    /* Estimate readout on left sticky column */
+    .estimate-readout {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+    }
+    .estimate-label {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .estimate-range {
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: clamp(1.65rem, 3.4vw, 2.65rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .estimate-meta {
+      margin-top: 12px;
+      font-size: var(--text-sm);
+      color: var(--body);
+    }
+    .estimate-honest {
+      margin-top: 10px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      max-width: 42ch;
+    }
+
+    /* Controls: flat, tactile, zero card-in-card nesting */
+    .control-group {
+      margin-bottom: 32px;
+    }
+    .field-label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    /* Segmented Car Class */
+    .seg-group {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 4px;
+      border-radius: 4px;
+      background-color: var(--bg);
+      border: 1px solid var(--hairline-strong);
+    }
+    .seg-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      height: calc(100% - 8px);
+      border-radius: 2px;
+      background-color: var(--surface-active);
+      border: 1px solid var(--hairline-strong);
+      transition: transform 200ms var(--ease-out);
+      pointer-events: none;
+    }
+    .seg-label {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 10px 8px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      transition: color 160ms ease;
+    }
+    .seg-label[data-checked="true"] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .seg-label:has(input:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+    .class-desc {
+      margin-top: 8px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* Services Work-Order Ledger (NO nested rounded cards) */
+    .work-ledger {
+      border-top: 1px solid var(--hairline);
+    }
+    .work-row {
+      display: grid;
+      grid-template-columns: 20px 1fr auto;
+      gap: 14px;
+      align-items: start;
+      padding-block: 16px;
+      padding-inline: 6px;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+    .work-row:hover {
+      background-color: rgba(242, 240, 236, 0.03);
+    }
+    .work-row.is-selected {
+      background-color: rgba(200, 155, 94, 0.07);
+    }
+    .work-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .work-info {
+      min-width: 0;
+    }
+    .work-name {
+      display: block;
+      color: var(--ink);
+      font-size: var(--text-body);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .work-desc {
+      margin-top: 4px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .work-right {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .work-price {
+      display: block;
+      color: var(--ink);
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+    .work-dur {
+      display: block;
+      margin-top: 2px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .combo-note {
+      display: none;
+      margin-top: 12px;
+      font-size: var(--text-sm);
+      color: var(--body);
+      padding: 10px 14px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 4px;
+      background-color: var(--surface);
+    }
+
+    /* Form fields */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 600px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .input-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 4px;
+      background-color: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      font-size: var(--text-body);
+      transition: border-color 150ms ease;
+    }
+    .input-control::placeholder {
+      color: var(--muted);
+    }
+    .input-control:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+    .input-control:user-invalid,
+    .input-control.user-invalid-fallback {
+      border-color: var(--danger);
+    }
+    .field-error {
+      display: none;
+      margin-top: 6px;
+      font-size: var(--text-sm);
+      color: var(--danger);
+    }
+    .input-control:user-invalid + .field-error,
+    .input-control.user-invalid-fallback + .field-error {
+      display: block;
+    }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-block: 16px 20px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .consent-row input {
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .inline-link {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .inline-link:hover {
+      color: var(--accent);
+    }
+    .form-alt-note {
+      margin-top: 14px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* Consultant Section */
+    .quick-ledger {
+      margin-top: 28px;
+      border-top: 1px solid var(--hairline);
+    }
+    .quick-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 13px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      font-size: var(--text-sm);
+      color: var(--body);
+      transition: color 150ms ease, padding-left 150ms var(--ease-out);
+    }
+    .quick-row:hover {
+      color: var(--ink);
+      padding-left: 6px;
+    }
+    .quick-row svg {
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+
+    .chat-box {
+      border: 1px solid var(--hairline-strong);
+      border-radius: 4px;
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      min-height: 460px;
+    }
+    .chat-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chat-head-title {
+      color: var(--ink);
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+    .chat-head-meta {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .chat-log {
+      flex: 1;
+      min-height: 280px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg-row {
+      display: flex;
+    }
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+    .msg-bubble {
+      max-width: 84%;
+      padding: 11px 15px;
+      border-radius: 4px;
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-row.bot .msg-bubble {
+      background-color: var(--bg);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+    .msg-row.user .msg-bubble {
+      background-color: var(--btn-bg);
+      color: var(--btn-ink);
+      font-weight: 500;
+    }
+    .chat-form {
+      padding: 14px 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      gap: 10px;
+    }
+    .chat-form .input-control {
+      flex: 1;
+      min-width: 0;
+    }
+    .chat-send {
+      padding: 0 20px;
+      border-radius: 4px;
+      background-color: var(--btn-bg);
+      color: var(--btn-ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .chat-send:hover {
+      background-color: var(--btn-bg-hover);
+    }
+
+    /* Editorial Principles Ledger (NO 3-column card grid) */
+    .principles-list {
+      margin-top: 36px;
+      border-top: 1px solid var(--hairline);
+    }
+    .principle-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-block: 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    @media (min-width: 840px) {
+      .principle-row {
+        grid-template-columns: 5fr 7fr;
+        gap: 64px;
+        padding-block: 34px;
+      }
+    }
+    .principle-title {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .principle-detail {
+      font-size: var(--text-body);
+      color: var(--body);
+      max-width: 62ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      padding-block: 36px 48px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px 40px;
+    }
+    .footer-brand {
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Native Dialog */
+    dialog {
+      margin: auto;
+      width: min(520px, calc(100vw - 28px));
+      background-color: var(--surface);
+      color: var(--body);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 4px;
+      padding: 28px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    dialog::backdrop {
+      background: rgba(11, 12, 14, 0.78);
+    }
+    .dialog-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .dialog-desc {
+      font-size: var(--text-sm);
+      color: var(--body);
+      margin-bottom: 16px;
+    }
+    .dialog-pre {
+      background-color: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--ink);
+      white-space: pre-wrap;
+      margin-bottom: 20px;
+    }
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Mobile <= 540px */
+    @media (max-width: 540px) {
+      .header-inner { height: 60px; gap: 12px; }
+      .brand-link { font-size: 0.95rem; }
+      .seg-group { grid-template-columns: 1fr; }
+      .seg-pill {
+        width: calc(100% - 8px);
+        height: calc((100% - 8px) / 3);
+      }
+      .work-row {
+        grid-template-columns: 20px 1fr;
+        gap: 10px 12px;
+      }
+      .work-right {
+        grid-column: 2;
+        text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .chat-form { flex-direction: column; }
+      .chat-send { padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" id="brand-name">Студия детейлинга</a>
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="#calculator">Расчёт стоимости</a>
+        <a href="#assistant">Консультант 24/7</a>
+        <a href="#principles">О студии</a>
+      </nav>
+      <a class="header-action js-tg-link" href="#" target="_blank" rel="noopener noreferrer">
+        <span>Telegram</span>
+        <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3.5 12.5L12.5 3.5M6 3.5h6.5V10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title" id="hero-headline">Детейлинг, где цену называют после осмотра, а не наугад</h1>
+        <div class="hero-bar">
+          <p class="hero-sub" id="hero-subheadline"></p>
+          <div class="hero-actions">
+            <a class="btn-primary btn-press" href="#calculator">Рассчитать стоимость</a>
+            <a class="text-link js-tg-link" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Отправить фото в Telegram</span>
+              <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M3.5 12.5L12.5 3.5M6 3.5h6.5V10" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-frame">
+            <img src="./hero-detailing.jpg" alt="Автомобиль в детейлинг-боксе после полировки и нанесения керамики" />
+          </div>
+          <figcaption class="hero-caption">
+            <span id="caption-address"></span>
+            <span id="caption-contacts"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="calculator">
+      <div class="container split">
+        <div class="split-sticky">
+          <h2 class="section-title">Ориентир стоимости по классу авто</h2>
+          <p class="section-lead" id="calc-lead"></p>
+
+          <div class="estimate-readout">
+            <div class="estimate-label">Предварительная вилка</div>
+            <div class="estimate-range tabular" id="calc-total">0 ₽</div>
+            <p class="estimate-meta" id="calc-meta"></p>
+            <p class="estimate-honest" id="calc-honest">
+              Онлайн-расчёт не фиксирует итоговую сумму: точную цену мастер называет после осмотра ЛКП и салона под светом или предварительно по фото в Telegram.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <fieldset class="control-group">
+            <legend class="field-label">Класс автомобиля</legend>
+            <div class="seg-group" id="seg-group">
+              <div class="seg-pill" id="seg-pill" aria-hidden="true"></div>
+            </div>
+            <p class="class-desc" id="class-desc"></p>
+          </fieldset>
+
+          <fieldset class="control-group">
+            <legend class="field-label">Нужные работы</legend>
+            <div class="work-ledger" id="services-ledger"></div>
+            <div class="combo-note" id="combo-note">
+              Отмечены и керамика, и жидкое стекло — обычно выбирают одно финишное покрытие, на осмотре поможем подобрать оптимальный вариант под ваш лак.
+            </div>
+            <p class="field-error" id="services-error">Выберите хотя бы один вид работ для расчёта ориентира.</p>
+          </fieldset>
+
+          <form id="lead-form" novalidate>
+            <div class="form-grid">
+              <div>
+                <label class="field-label" for="lead-car">Марка, модель и год авто</label>
+                <input
+                  class="input-control"
+                  id="lead-car"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Например, Toyota Camry 2021"
+                />
+              </div>
+              <div>
+                <label class="field-label" for="lead-phone">Телефон для связи</label>
+                <input
+                  class="input-control"
+                  id="lead-phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="+7 (912) 344-55-55"
+                  required
+                  pattern="^(?:(?:\+?7|8)[\s\-\(\)]*(?:\d[\s\-\(\)]*){10}|9(?:\d[\s\-\(\)]*){9})$"
+                  data-error="phone-error"
+                />
+                <span class="field-error" id="phone-error">Укажите российский номер (например, +7 912 344-55-55).</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="calc-timeline">Когда удобно заехать на осмотр?</label>
+              <select class="input-control" id="calc-timeline"></select>
+            </div>
+
+            <label class="consent-row">
+              <input type="checkbox" id="lead-consent" checked />
+              <span>
+                Согласен на обработку данных для связи по оценке авто (152-ФЗ).
+                <button type="button" class="inline-link js-open-privacy">Политика</button>
+              </span>
+            </label>
+            <p class="field-error" id="consent-error" style="margin-top:-12px;margin-bottom:14px;">Подтвердите согласие на обработку данных.</p>
+
+            <button class="btn-primary btn-full btn-press" type="submit">Получить точный расчёт по вашему авто</button>
+            <p class="form-alt-note">
+              Неудобно говорить по телефону?
+              <a class="inline-link js-tg-link" href="#" target="_blank" rel="noopener noreferrer">Отправьте фото кузова и модель в Telegram-бот</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="assistant">
+      <div class="container split">
+        <div>
+          <h2 class="section-title">Консультант отвечает даже вечером и в воскресенье</h2>
+          <p class="section-lead">
+            Напишите марку авто и что беспокоит по кузову или салону — подскажем разницу между составами, примерный срок в боксе и передадим заявку мастеру.
+          </p>
+
+          <div class="quick-ledger" id="quick-list"></div>
+
+          <p class="form-alt-note" style="margin-top:20px;">
+            Удобнее переписываться с телефона и прикрепить фото?
+            <a class="inline-link js-tg-link" href="#" target="_blank" rel="noopener noreferrer">Перейти в Telegram</a>
+          </p>
+        </div>
+
+        <div class="chat-box">
+          <div class="chat-head">
+            <span class="chat-head-title" id="assistant-title">Консультант студии</span>
+            <span class="chat-head-meta">Видит выбранные работы из расчёта</span>
+          </div>
+          <div class="chat-log" id="chat-log" aria-live="polite"></div>
+          <form class="chat-form" id="chat-form">
+            <label class="visually-hidden" for="chat-input">Ваш вопрос</label>
+            <input
+              class="input-control"
+              id="chat-input"
+              type="text"
+              maxlength="500"
+              placeholder="Напишите марку авто или вопрос по работам..."
+            />
+            <button class="chat-send btn-press" type="submit">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="principles">
+      <div class="container">
+        <h2 class="section-title">Как устроена работа в студии</h2>
+        <div class="principles-list" id="principles-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand" id="footer-company"></div>
+        <div id="footer-legal"></div>
+      </div>
+      <div class="footer-links">
+        <span id="footer-phones"></span>
+        <a class="js-tg-link" href="#" target="_blank" rel="noopener noreferrer">Telegram-бот</a>
+        <button type="button" class="inline-link js-open-privacy">Политика (152-ФЗ)</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="lead-dialog" closedby="any">
+    <h3 class="dialog-title" id="dialog-title">Заявка передана мастеру в Telegram</h3>
+    <p class="dialog-desc" id="dialog-desc"></p>
+    <pre class="dialog-pre" id="dialog-body"></pre>
+    <div class="dialog-actions">
+      <button type="button" class="btn-primary btn-press" id="dialog-close-btn">Закрыть</button>
+    </div>
+  </dialog>
+
+  <dialog id="privacy-dialog" closedby="any">
+    <h3 class="dialog-title">Политика обработки данных (152-ФЗ)</h3>
+    <p class="dialog-desc" id="privacy-text"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-primary btn-press" id="privacy-close-btn">Закрыть</button>
+    </div>
+  </dialog>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const clientSlug = (urlParams.get("c") || "").trim().toLowerCase();
+    const clientOverride = (window.CLIENTS && clientSlug && window.CLIENTS[clientSlug]) || null;
+    const cfg = clientOverride ? { ...window.SITE_CONFIG, ...clientOverride } : window.SITE_CONFIG;
+    const header = document.getElementById("site-header");
+    const syncScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    syncScroll();
+
+    document.title = `${cfg.companyName} — ${cfg.city}`;
+    document.getElementById("brand-name").textContent = cfg.shortName || cfg.companyName;
+    document.getElementById("hero-headline").textContent = cfg.headline;
+    document.getElementById("hero-subheadline").textContent = cfg.subheadline;
+    document.getElementById("calc-lead").textContent = cfg.calcLead;
+    document.getElementById("caption-address").textContent = `${cfg.address} · ${cfg.hours}`;
+    document.getElementById("caption-contacts").textContent =
+      [cfg.captionNote, ...(cfg.phones || [])].filter(Boolean).join(" · ");
+    if (cfg.demoPriceNote) {
+      document.getElementById("calc-honest").textContent =
+        `Онлайн-расчёт не фиксирует итоговую сумму: точную цену мастер называет после осмотра ЛКП и салона под светом или по фото в Telegram. ${cfg.demoPriceNote}`;
+    }
+    document.getElementById("assistant-title").textContent = cfg.assistantRole || "Консультант студии";
+    document.getElementById("footer-company").textContent = `${cfg.companyName} · ${cfg.address}`;
+    document.getElementById("footer-legal").textContent = `${cfg.legalEntity} · ${cfg.hours}`;
+    document.getElementById("footer-phones").textContent = (cfg.phones || []).join(" · ");
+    document.getElementById("privacy-text").textContent =
+      `Оператор: ${cfg.legalEntity}. Номер телефона и марка автомобиля используются только для предварительной оценки работ и записи на осмотр в «${cfg.companyName}» (${cfg.address}). По вопросам удаления данных: ${cfg.privacyEmail}.`;
+
+    document.querySelectorAll(".js-tg-link").forEach(a => { a.href = cfg.telegramLink; });
+
+    document.getElementById("principles-list").innerHTML = (cfg.principles || []).map(p => `
+      <div class="principle-row">
+        <h3 class="principle-title">${p.title}</h3>
+        <p class="principle-detail">${p.detail}</p>
+      </div>
+    `).join("");
+
+    function formatRub(n) {
+      return Math.round(n).toLocaleString("ru-RU") + " ₽";
+    }
+
+    function round500(n) {
+      return Math.round(n / 500) * 500;
+    }
+
+    let activeClassIdx = 0;
+    const selectedIds = new Set(cfg.services.filter(s => s.defaultChecked).map(s => s.id));
+    const rangeMaxK = cfg.rangeMultiplierMax || 1.2;
+
+    const segGroup = document.getElementById("seg-group");
+    const segPill = document.getElementById("seg-pill");
+    const classDescEl = document.getElementById("class-desc");
+    const servicesLedger = document.getElementById("services-ledger");
+    const comboNote = document.getElementById("combo-note");
+    const servicesError = document.getElementById("services-error");
+    const timelineSelect = document.getElementById("calc-timeline");
+    const totalEl = document.getElementById("calc-total");
+    const metaEl = document.getElementById("calc-meta");
+    const carInput = document.getElementById("lead-car");
+    const mobileStackQuery = window.matchMedia("(max-width: 540px)");
+
+    cfg.timelines.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      timelineSelect.appendChild(opt);
+    });
+
+    cfg.carClasses.forEach((cls, idx) => {
+      const id = `car-class-${cls.id}`;
+      const label = document.createElement("label");
+      label.className = "seg-label";
+      label.setAttribute("for", id);
+      label.dataset.checked = String(idx === activeClassIdx);
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "car-class";
+      radio.id = id;
+      radio.value = cls.id;
+      radio.checked = idx === activeClassIdx;
+      radio.className = "visually-hidden";
+      radio.addEventListener("change", () => {
+        activeClassIdx = idx;
+        updateCalculator();
+      });
+
+      label.append(radio, document.createTextNode(cls.short || cls.name));
+      segGroup.appendChild(label);
+    });
+
+    const serviceRows = cfg.services.map(svc => {
+      const row = document.createElement("label");
+      row.className = "work-row";
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.className = "work-check";
+      cb.value = svc.id;
+      cb.checked = selectedIds.has(svc.id);
+
+      const info = document.createElement("span");
+      info.className = "work-info";
+      const name = document.createElement("span");
+      name.className = "work-name";
+      name.textContent = svc.name;
+      const desc = document.createElement("span");
+      desc.className = "work-desc";
+      desc.textContent = svc.desc;
+      info.append(name, desc);
+
+      const right = document.createElement("span");
+      right.className = "work-right";
+      const price = document.createElement("span");
+      price.className = "work-price tabular";
+      const dur = document.createElement("span");
+      dur.className = "work-dur";
+      dur.textContent = svc.duration;
+      right.append(price, dur);
+
+      row.append(cb, info, right);
+
+      cb.addEventListener("change", () => {
+        if (cb.checked) selectedIds.add(svc.id);
+        else selectedIds.delete(svc.id);
+        if (selectedIds.size > 0) servicesError.style.display = "none";
+        updateCalculator();
+      });
+
+      servicesLedger.appendChild(row);
+      return { svc, row, cb, price };
+    });
+
+    function updatePillPosition() {
+      const axis = mobileStackQuery.matches ? "Y" : "X";
+      segPill.style.transform = `translate${axis}(${activeClassIdx * 100}%)`;
+    }
+
+    function getSelectedServices() {
+      const cls = cfg.carClasses[activeClassIdx];
+      return cfg.services
+        .filter(s => selectedIds.has(s.id))
+        .map(s => ({ ...s, minPrice: round500(s.basePrice * cls.multiplier) }));
+    }
+
+    function updateCalculator() {
+      const cls = cfg.carClasses[activeClassIdx];
+      updatePillPosition();
+      segGroup.querySelectorAll(".seg-label").forEach((el, i) => {
+        el.dataset.checked = String(i === activeClassIdx);
+      });
+      classDescEl.textContent = cls.desc;
+
+      let minTotal = 0;
+      serviceRows.forEach(({ svc, row, cb, price }) => {
+        const p = round500(svc.basePrice * cls.multiplier);
+        price.textContent = `от ${formatRub(p)}`;
+        row.classList.toggle("is-selected", cb.checked);
+        if (cb.checked) minTotal += p;
+      });
+
+      comboNote.style.display =
+        selectedIds.has("ceramic") && selectedIds.has("liquid_glass") ? "block" : "none";
+
+      if (!minTotal) {
+        totalEl.textContent = "Выберите работы";
+        metaEl.textContent = "Отметьте нужные позиции справа, чтобы увидеть ориентир бюджета.";
+        return;
+      }
+      const maxTotal = round500(minTotal * rangeMaxK);
+      totalEl.textContent = `${minTotal.toLocaleString("ru-RU")} – ${formatRub(maxTotal)}`;
+      metaEl.textContent = `Позиций: ${selectedIds.size} · класс «${cls.name}»`;
+    }
+
+    mobileStackQuery.addEventListener("change", updatePillPosition);
+    updateCalculator();
+
+    /* Native Dialogs */
+    const leadDialog = document.getElementById("lead-dialog");
+    const privacyDialog = document.getElementById("privacy-dialog");
+    const dialogTitle = document.getElementById("dialog-title");
+    const dialogDesc = document.getElementById("dialog-desc");
+    const dialogBody = document.getElementById("dialog-body");
+
+    document.getElementById("dialog-close-btn").onclick = () => leadDialog.close();
+    document.getElementById("privacy-close-btn").onclick = () => privacyDialog.close();
+    document.querySelectorAll(".js-open-privacy").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        privacyDialog.showModal();
+      });
+    });
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      [leadDialog, privacyDialog].forEach(dlg => {
+        dlg.addEventListener("click", (e) => {
+          const r = dlg.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+            dlg.close();
+          }
+        });
+      });
+    }
+
+    function openLeadModal(source, phone, details) {
+      if (cfg.demoMode !== false) {
+        dialogTitle.textContent = "Заявка передана владельцу в Telegram";
+        dialogDesc.textContent = "В таком виде запрос с выбранными работами и маркой авто мгновенно приходит мастеру в Telegram:";
+        dialogBody.style.display = "block";
+        dialogBody.textContent =
+          `Студия: ${cfg.companyName}\nИсточник: ${source}\nТелефон: ${phone}\nДетали: ${details}`;
+      } else {
+        dialogTitle.textContent = "Запрос принят";
+        dialogDesc.textContent = `Спасибо! Мастер свяжется по номеру ${phone} в рабочее время, чтобы уточнить состояние авто и назвать точную цену.`;
+        dialogBody.style.display = "none";
+      }
+      leadDialog.showModal();
+    }
+
+    /* Validation & Lead Submit */
+    const phoneInput = document.getElementById("lead-phone");
+    const consentInput = document.getElementById("lead-consent");
+    const consentError = document.getElementById("consent-error");
+    const apiBase = (cfg.apiUrl || "").replace(/\/$/, "");
+    if (apiBase && clientOverride && !urlParams.has("preview") && !["localhost", "127.0.0.1", ""].includes(window.location.hostname)) {
+      fetch(`${apiBase}/api/view`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ client: cfg.clientId }),
+        keepalive: true
+      }).catch(() => {});
+    }
+    const leadForm = document.getElementById("lead-form");
+    const leadSubmitBtn = leadForm.querySelector('button[type="submit"]');
+
+    phoneInput.setAttribute("aria-invalid", "false");
+    phoneInput.addEventListener("input", () => {
+      if (phoneInput.validity.valid) {
+        phoneInput.classList.remove("user-invalid-fallback");
+        phoneInput.setAttribute("aria-invalid", "false");
+      }
+    });
+    phoneInput.addEventListener("blur", () => {
+      const invalid = Boolean(phoneInput.value.trim()) && !phoneInput.validity.valid;
+      phoneInput.setAttribute("aria-invalid", String(invalid));
+      if (!CSS.supports("selector(:user-invalid)")) {
+        phoneInput.classList.toggle("user-invalid-fallback", invalid);
+      }
+    });
+    consentInput.addEventListener("change", () => {
+      if (consentInput.checked) consentError.style.display = "none";
+    });
+
+    function getCalcContext() {
+      const cls = cfg.carClasses[activeClassIdx];
+      const chosen = getSelectedServices();
+      const minTotal = chosen.reduce((sum, s) => sum + s.minPrice, 0);
+      const maxTotal = round500(minTotal * rangeMaxK);
+      const names = chosen.length ? chosen.map(s => s.name).join(", ") : "работы ещё не выбраны";
+      const car = carInput.value.trim();
+      const carPart = car ? `Авто: ${car}; ` : "";
+      const rangePart = minTotal ? `${minTotal.toLocaleString("ru-RU")} – ${formatRub(maxTotal)}` : "не рассчитан";
+      return `${carPart}Класс: ${cls.name}; работы: ${names}; ориентир: ${rangePart}; визит: ${timelineSelect.value}`;
+    }
+
+    leadForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const chosen = getSelectedServices();
+      if (!chosen.length) {
+        servicesError.style.display = "block";
+        return;
+      }
+      if (!phoneInput.checkValidity()) {
+        phoneInput.classList.add("user-invalid-fallback");
+        phoneInput.setAttribute("aria-invalid", "true");
+        phoneInput.focus();
+        return;
+      }
+      if (!consentInput.checked) {
+        consentError.style.display = "block";
+        consentInput.focus();
+        return;
+      }
+      const phone = phoneInput.value.trim();
+      const details = getCalcContext();
+
+      let delivered = false;
+      if (apiBase) {
+        const prev = leadSubmitBtn.textContent;
+        leadSubmitBtn.disabled = true;
+        leadSubmitBtn.textContent = "Отправляем запрос...";
+        try {
+          const resp = await fetch(`${apiBase}/api/lead`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ client: cfg.clientId, source: "Ориентир бюджета на сайте", phone, details })
+          });
+          delivered = resp.ok;
+        } catch (_) {
+          delivered = false;
+        } finally {
+          leadSubmitBtn.disabled = false;
+          leadSubmitBtn.textContent = prev;
+        }
+      }
+      const statusLine = !apiBase
+        ? "Режим локального демо (без сервера)"
+        : delivered
+          ? "Статус: заявка передана мастеру в Telegram"
+          : `Статус: временная задержка сети — продублируйте запрос в Telegram: ${cfg.telegramLink}`;
+      openLeadModal("Расчёт стоимости на сайте", phone, `${details}\n${statusLine}`);
+    });
+
+    /* AI Chat */
+    const chatLog = document.getElementById("chat-log");
+    const chatInput = document.getElementById("chat-input");
+    const webSessionId = (window.crypto?.randomUUID?.() || ("web-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)));
+
+    function addMsg(sender, text) {
+      const wrap = document.createElement("div");
+      wrap.className = `msg-row ${sender}`;
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      chatLog.appendChild(wrap);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      return bubble;
+    }
+
+    addMsg(
+      "bot",
+      `Здравствуйте! Я консультант «${cfg.companyName}». Подскажу по полировке, керамике, бронеплёнке и химчистке, сориентирую по вилке бюджета и помогу записаться на осмотр. Какая у вас марка и год авто?`
+    );
+
+    function localFallbackReply(text) {
+      const lower = text.toLowerCase();
+      for (const [key, val] of Object.entries(cfg.aiQuickReplies || {})) {
+        if (lower.includes(key)) return val;
+      }
+      return cfg.aiDefaultReply;
+    }
+
+    function extractPhoneFromText(text) {
+      const m = text.match(/(?:^|\D)((?:\+?7|8)[\s\-\(\)]*(?:\d[\s\-\(\)]*){10}|9(?:\d[\s\-\(\)]*){9})(?!\d)/);
+      return m ? m[1].trim() : null;
+    }
+
+    async function handleUserChat(text) {
+      const clean = (text || "").trim().slice(0, 500);
+      if (!clean) return;
+      addMsg("user", clean);
+      const foundPhone = extractPhoneFromText(clean);
+
+      if (apiBase) {
+        const typing = addMsg("bot", "Печатает...");
+        try {
+          const resp = await fetch(`${apiBase}/api/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              client: cfg.clientId,
+              session_id: webSessionId,
+              message: clean,
+              calc_context: getCalcContext()
+            })
+          });
+          const data = await resp.json();
+          if (resp.ok && data.reply) {
+            typing.textContent = data.reply;
+            chatLog.scrollTop = chatLog.scrollHeight;
+            if (data.lead_captured && foundPhone) {
+              openLeadModal("ИИ-чат на сайте", foundPhone, `${getCalcContext()}\nСообщение: "${clean}"`);
+            }
+            return;
+          }
+          if (resp.status === 429 && data.message) {
+            typing.textContent = data.message;
+            return;
+          }
+        } catch (_) {
+          // Local fallback if API is temporarily unreachable
+        }
+        typing.textContent = foundPhone
+          ? `Спасибо! Номер ${foundPhone} передан мастеру — перезвоним, чтобы уточнить состояние авто и время осмотра.`
+          : localFallbackReply(clean);
+        if (foundPhone) {
+          openLeadModal("ИИ-чат на сайте", foundPhone, `${getCalcContext()}\nСообщение: "${clean}"`);
+        }
+        return;
+      }
+
+      setTimeout(() => {
+        if (foundPhone) {
+          addMsg("bot", `Спасибо! Номер ${foundPhone} передан мастеру — перезвоним, чтобы уточнить состояние авто и время осмотра.`);
+          openLeadModal("ИИ-чат на сайте", foundPhone, `${getCalcContext()}\nСообщение: "${clean}"`);
+          return;
+        }
+        addMsg("bot", localFallbackReply(clean));
+      }, 180);
+    }
+
+    document.getElementById("chat-form").onsubmit = (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      chatInput.value = "";
+      handleUserChat(val);
+    };
+
+    const quickListEl = document.getElementById("quick-list");
+    (cfg.quickQuestions || []).forEach(q => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quick-row";
+      btn.innerHTML = `<span></span><svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      btn.querySelector("span").textContent = q;
+      btn.onclick = () => handleUserChat(q);
+      quickListEl.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
